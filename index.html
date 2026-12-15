@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verde Vivo | Insumos de Cultivo Orgánico</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:#2d3a2e;background:#f7faf5;line-height:1.6}
+  header{background:#2e7d32;color:#fff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+  header h1{font-size:1.5rem} header h1 span{color:#c5e1a5}
+  nav a{color:#fff;text-decoration:none;margin-left:1.2rem;font-weight:500}
+  section{padding:3rem 2rem;max-width:1100px;margin:auto}
+  h2.sec{text-align:center;color:#2e7d32;margin-bottom:.5rem;font-size:1.9rem}
+  .sub{text-align:center;color:#666;margin-bottom:1.5rem}
+  .hero{background:linear-gradient(rgba(46,125,50,.78),rgba(46,125,50,.78)),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200') center/cover;color:#fff;text-align:center;padding:4.5rem 1.5rem}
+  .hero h2{font-size:2.4rem;margin-bottom:.5rem}
+  .hero p{font-size:1.15rem;max-width:600px;margin:0 auto 1.5rem}
+  .btn{background:#ff9800;color:#fff;border:none;padding:.8rem 1.8rem;font-size:1rem;border-radius:30px;cursor:pointer;font-weight:bold}
+  .btn:hover{background:#f57c00}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+  .card{background:#fff;border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,.1);overflow:hidden;text-align:center;padding-bottom:1.2rem}
+  .card img{width:100%;height:170px;object-fit:cover}
+  .card h3{margin:.8rem 0 .3rem;color:#33691e;padding:0 .8rem}
+  .card p{font-size:.92rem;padding:0 1rem;color:#555;min-height:44px}
+  .price{display:block;font-size:1.25rem;font-weight:bold;color:#2e7d32;margin:.6rem 0}
+  .card button{background:#2e7d32;color:#fff;border:none;padding:.6rem 1.4rem;border-radius:20px;cursor:pointer}
+  .card button:hover{background:#1b5e20}
+  .beneficios{background:#e8f5e9;border-radius:16px;padding:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;text-align:center}
+  .beneficios strong{display:block;color:#2e7d32}
+  #carrito{background:#fff;border:2px dashed #2e7d32;border-radius:12px;padding:1.5rem;margin-top:2rem}
+  #carrito ul{list-style:none;margin:.8rem 0}
+  #carrito li{padding:.4rem 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+  .ayuda{background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:1.2rem;margin-top:2rem;font-size:.95rem}
+  .ayuda code{background:#eee;padding:2px 6px;border-radius:4px}
+  form{display:grid;gap:.8rem;max-width:500px;margin:1.5rem auto 0}
+  input,textarea{padding:.7rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;width:100%}
+  footer{background:#1b5e20;color:#dcedc8;text-align:center;padding:1.5rem;margin-top:2rem}
+  #toast{position:fixed;bottom:20px;right:20px;background:#2e7d32;color:#fff;padding:.8rem 1.2rem;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 <span id="brand">Verde Vivo</span></h1>
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#carrito">🛒 (<span id="count">0</span>)</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Cultivá sano, cultivá orgánico</h2>
+  <p>Sustratos, semillas, fertilizantes naturales y todo lo que tu huerta necesita.</p>
+  <a href="#productos"><button class="btn">Ver productos</button></a>
+</div>
+
+<section id="productos">
+  <h2 class="sec">Nuestros productos</h2>
+  <p class="sub">Precios de ejemplo — pasame tu lista y los actualizo.</p>
+  <div class="grid" id="grid"></div>
+
+  <div id="carrito">
+    <h3>🛒 Tu carrito</h3>
+    <ul id="lista"></ul>
+    <p><strong>Total: $<span id="total">0</span></strong></p>
+    <button class="btn" onclick="comprar()">Finalizar compra por WhatsApp</button>
+  </div>
+
+  <div class="ayuda">
+    ✏️ <strong>¿Cómo pasarme tus datos?</strong><br>
+    Escribime en el chat algo así, una línea por producto:<br>
+    <code>Nombre | descripción corta | precio | (opcional link foto)</code><br><br>
+    Ejemplo:<br>
+    Sustrato 20L | tierra abonada con compost | 9500<br>
+    Humus de lombriz 5L | fertilizante natural | 4800<br>
+    Semillas tomate x20 | agroecológicas | 1500<br><br>
+    Y también: nombre del negocio, WhatsApp y zona de entrega.
+  </div>
+</section>
+
+<section id="contacto">
+  <h2 class="sec">Contacto</h2>
+  <form onsubmit="event.preventDefault();alert('¡Gracias! Te contactaremos pronto.');">
+    <input type="text" placeholder="Tu nombre" required>
+    <input type="email" placeholder="Tu email" required>
+    <textarea rows="4" placeholder="Tu mensaje"></textarea>
+    <button class="btn" type="submit">Enviar mensaje</button>
+  </form>
+  <p style="text-align:center;margin-top:1rem" id="datos">📍 Buenos Aires, Argentina | 📞 +54 11 1234-5678 | ✉️ hola@verdevivo.com</p>
+</section>
+
+<footer>© 2026 <span id="brand2">Verde Vivo</span> - Insumos de Cultivo Orgánico 💚</footer>
+<div id="toast"></div>
+
+<script>
+// ★★★ EDITAR AQUÍ TUS PRODUCTOS REALES ★★★
+const NEGOCIO = {
+  nombre: "Verde Vivo",
+  whatsapp: "541112345678",
+  datosContacto: "📍 Buenos Aires, Argentina | 📞 +54 11 1234-5678 | ✉️ hola@verdevivo.com"
+};
+
+const PRODUCTOS = [
+  { nombre: "Sustrato Orgánico 20L", desc: "Tierra abonada con compost y perlita.", precio: 8500, foto: "https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=600" },
+  { nombre: "Kit Semillas Agroecológicas", desc: "12 variedades de estación, sin transgénicos.", precio: 4200, foto: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600" },
+  { nombre: "Humus de Lombriz 10L", desc: "Fertilizante natural, mejora el suelo.", precio: 5800, foto: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600" },
+  { nombre: "Biofertilizante 1L", desc: "Concentrado para riego, rinde 100L.", precio: 3900, foto: "https://images.unsplash.com/photo-1615671524827-c1fe3973b648?w=600" },
+  { nombre: "Macetas Biodegradables x10", desc: "Fibra de coco, plantá directo.", precio: 2500, foto: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600" },
+  { nombre: "Kit Huerta Inicial", desc: "Sustrato + semillas + humus + guía.", precio: 15900, foto: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600" },
+];
+// ★★★ FIN ZONA EDITABLE ★★★
+
+document.getElementById('brand').textContent = NEGOCIO.nombre;
+document.getElementById('brand2').textContent = NEGOCIO.nombre;
+document.getElementById('datos').textContent = NEGOCIO.datosContacto;
+document.title = NEGOCIO.nombre + " | Insumos de Cultivo Orgánico";
+
+const grid = document.getElementById('grid');
+PRODUCTOS.forEach((p,i)=>{
+  const d = document.createElement('div');
+  d.className='card';
+  d.innerHTML = `<img src="${p.foto}" alt="${p.nombre}"><h3>${p.nombre}</h3><p>${p.desc}</p><span class="price">$${p.precio.toLocaleString('es-AR')}</span><button onclick="agregar(${i})">Agregar al carrito</button>`;
+  grid.appendChild(d);
+});
+
+let carrito=[];
+function agregar(i){
+  carrito.push(PRODUCTOS[i]);
+  actualizar();
+  const el=document.getElementById('toast');
+  el.textContent=PRODUCTOS[i].nombre+' agregado 🛒'; el.style.display='block';
+  setTimeout(()=>el.style.display='none',2000);
+}
+function actualizar(){
+  const lista=document.getElementById('lista'); lista.innerHTML=''; let total=0;
+  carrito.forEach((item,i)=>{ total+=item.precio;
+    const li=document.createElement('li');
+    li.innerHTML=`${item.nombre} - $${item.precio.toLocaleString('es-AR')} <a href="#" onclick="quitar(${i});return false;" style="color:red">quitar</a>`;
+    lista.appendChild(li);
+  });
+  document.getElementById('total').textContent=total.toLocaleString('es-AR');
+  document.getElementById('count').textContent=carrito.length;
+}
+function quitar(i){carrito.splice(i,1);actualizar();}
+function comprar(){
+  if(!carrito.length){alert('Tu carrito está vacío');return;}
+  let msg='Hola '+NEGOCIO.nombre+', quiero comprar:%0A';
+  carrito.forEach(p=>msg+='- '+p.nombre+' ($'+p.precio+')%0A');
+  msg+='Total: $'+document.getElementById('total').textContent;
+  window.open('https://wa.me/'+NEGOCIO.whatsapp+'?text='+msg,'_blank');
+}
+</script>
+<script>window.__CF$cv$params={r:'a6a805acf9c89d69',t:'MTc5NzM2NDY5Nw==',u:'01a27b48c9c9766298309a8d3b5e19dc',ut:'ClG6aSZi3BR82DGBGiOrQxmhh7zjR-VoU259HKMJ06MjILhtpphRXUakvr3y2N3cvP7zDbH30Arh0Tt9-kTFlrAeCrheXOVVG3GHz881FFtNdD4zGEXnW2VWyG4kuy6BKIDt6yGcOWsyMc0lYeJyRVaKiAQJBGOu2QZ6pWDFFJUbuCbJLp6KuzqfWUPwLaPL7w',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6a805acf9c89d69',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
