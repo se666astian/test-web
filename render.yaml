@@ -1,0 +1,13 @@
+# Blueprint de Render — permite crear el servicio automáticamente
+# desde render.com -> New -> Blueprint, enlazando tu repositorio.
+services:
+  - type: web
+    name: sitio-pruebas-render
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
